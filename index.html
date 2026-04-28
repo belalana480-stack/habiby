@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For Habiba ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc1cc);
+  font-family: Arial;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  z-index: 2;
+}
+
+h1 {
+  font-size: 45px;
+  text-shadow: 0 0 15px #ff4d6d;
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 15px;
+  background: white;
+  color: #ff4d6d;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ffe6ec;
+}
+
+#loveText {
+  margin-top: 25px;
+  font-size: 28px;
+  min-height: 40px;
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 24px;
+  animation: fly 6s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(200px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>For Habiba ❤️</h1>
+  <p>اضغطي هنا يا قلبي 👇</p>
+
+  <button onclick="startLove()">Click Me 💖</button>
+
+  <h2 id="loveText"></h2>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startLove() {
+  showLove();
+  playMusic();
+  createButterflies();
+}
+
+function showLove() {
+  let text = "I love you Habiba ❤️";
+  let i = 0;
+  let speed = 100;
+
+  document.getElementById("loveText").innerHTML = "";
+
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("loveText").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
+  }
+  typeWriter();
+}
+
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+function createButterflies() {
+  for (let i = 0; i < 20; i++) {
+    let b = document.createElement("div");
+    b.className = "butterfly";
+    b.innerHTML = "🦋";
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(b);
+  }
+}
+</script>
+
+</body>
+</html>
